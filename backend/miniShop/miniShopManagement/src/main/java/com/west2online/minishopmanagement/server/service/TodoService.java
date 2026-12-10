@@ -9,4 +9,6 @@ public interface TodoService {
     void deleteById(Long id);
 
     void update(TodoDTO todoDTO);
+
+    void finishedOrUnfinished(Integer status, Long id);
 }

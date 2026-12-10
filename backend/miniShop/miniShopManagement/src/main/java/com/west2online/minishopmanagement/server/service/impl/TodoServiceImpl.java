@@ -43,4 +43,11 @@ public class TodoServiceImpl implements TodoService {
 
         todoMapper.update(todo);
     }
+
+    @Override
+    public void finishedOrUnfinished(Integer status, Long id) {
+        Todo todo = Todo.builder().id(id).status(status).updateTime(LocalDateTime.now()).build();
+
+        todoMapper.update(todo);
+    }
 }
