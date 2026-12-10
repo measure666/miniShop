@@ -7,4 +7,6 @@ public interface TodoService {
     void add(TodoDTO todoDTO);
 
     void deleteById(Long id);
+
+    void update(TodoDTO todoDTO);
 }

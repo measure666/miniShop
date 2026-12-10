@@ -33,4 +33,14 @@ public class TodoServiceImpl implements TodoService {
     public void deleteById(Long id) {
         todoMapper.deleteById(id);
     }
+
+    @Override
+    public void update(TodoDTO todoDTO) {
+        Todo todo = new Todo();
+        BeanUtils.copyProperties(todoDTO, todo);
+
+        todo.setUpdateTime(LocalDateTime.now());
+
+        todoMapper.update(todo);
+    }
 }

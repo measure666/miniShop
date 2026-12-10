@@ -13,4 +13,6 @@ public interface TodoMapper {
 
     @Delete("delete from todo where id = #{id}")
     void deleteById(Long id);
+
+    void update(Todo todo);
 }

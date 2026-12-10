@@ -26,4 +26,10 @@ public class TodoController {
         return Result.success();
     }
 
+    @PutMapping
+    public Result update(@Valid @RequestBody TodoDTO todoDTO){
+        todoService.update(todoDTO);
+        return Result.success();
+    }
+
 }
