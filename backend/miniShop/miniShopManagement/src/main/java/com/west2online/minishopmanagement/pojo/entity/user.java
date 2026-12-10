@@ -20,6 +20,10 @@ public class user {
 
     private String password;
 
+    private String phone;
+
+    private String sex;
+
     private LocalDateTime createTime;
 
     private LocalDateTime updateTime;

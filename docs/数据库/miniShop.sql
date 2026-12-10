@@ -7,6 +7,8 @@ create table `user` (
     `name` varchar(32) not null comment '姓名',
     `username` varchar(32) not null comment '用户名',
     `password` varchar(64) not null comment '密码',
+    `phone` varchar(11) NOT NULL COMMENT '手机号',
+    `sex` varchar(2)  NOT NULL COMMENT '性别',
     `create_time` datetime not null comment '创建时间',
     `update_time` datetime not null comment '更新时间',
     primary key (`id`),
