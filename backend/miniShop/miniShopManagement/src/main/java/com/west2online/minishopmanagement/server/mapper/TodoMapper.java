@@ -6,6 +6,7 @@ import com.west2online.minishopmanagement.pojo.entity.Todo;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface TodoMapper {
@@ -19,4 +20,7 @@ public interface TodoMapper {
     void update(Todo todo);
 
     Page<Todo> pageQuery(TodoPageQueryDTO todoPageQueryDTO);
+
+    @Select("select * from todo where id = #{id}")
+    Todo getById(Long id);
 }

@@ -66,4 +66,10 @@ public class TodoServiceImpl implements TodoService {
         List<Todo> records = page.getResult();
         return new PageResult(total, records);
     }
+
+    @Override
+    public Todo getById(Long id) {
+        Todo todo = todoMapper.getById(id);
+        return todo;
+    }
 }

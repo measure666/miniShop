@@ -5,6 +5,7 @@ import com.west2online.minishopmanagement.common.result.PageResult;
 import com.west2online.minishopmanagement.common.result.Result;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
 import com.west2online.minishopmanagement.pojo.dto.TodoPageQueryDTO;
+import com.west2online.minishopmanagement.pojo.entity.Todo;
 import com.west2online.minishopmanagement.server.service.TodoService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,5 +71,11 @@ public class TodoController {
     public Result<PageResult> page(TodoPageQueryDTO todoPageQueryDTO){
         PageResult pageResult = todoService.pageQuery(todoPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    @GetMapping("/{id}")
+    public Result<Todo> getById(@PathVariable Long id){
+        Todo todo = todoService.getById(id);
+        return Result.success(todo);
     }
 }
