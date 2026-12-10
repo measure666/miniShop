@@ -1,5 +1,7 @@
 package com.west2online.minishopmanagement.server.mapper;
 
+import com.github.pagehelper.Page;
+import com.west2online.minishopmanagement.pojo.dto.TodoPageQueryDTO;
 import com.west2online.minishopmanagement.pojo.entity.Todo;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
@@ -15,4 +17,6 @@ public interface TodoMapper {
     void deleteById(Long id);
 
     void update(Todo todo);
+
+    Page<Todo> pageQuery(TodoPageQueryDTO todoPageQueryDTO);
 }

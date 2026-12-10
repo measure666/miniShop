@@ -1,7 +1,11 @@
 package com.west2online.minishopmanagement.server.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.west2online.minishopmanagement.common.constant.StatusConstant;
+import com.west2online.minishopmanagement.common.result.PageResult;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
+import com.west2online.minishopmanagement.pojo.dto.TodoPageQueryDTO;
 import com.west2online.minishopmanagement.pojo.entity.Todo;
 import com.west2online.minishopmanagement.server.mapper.TodoMapper;
 import com.west2online.minishopmanagement.server.service.TodoService;
@@ -10,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class TodoServiceImpl implements TodoService {
@@ -49,5 +54,16 @@ public class TodoServiceImpl implements TodoService {
         Todo todo = Todo.builder().id(id).status(status).updateTime(LocalDateTime.now()).build();
 
         todoMapper.update(todo);
+    }
+
+    @Override
+    public PageResult pageQuery(TodoPageQueryDTO todoPageQueryDTO) {
+        PageHelper.startPage(todoPageQueryDTO.getPage(), todoPageQueryDTO.getPageSize());
+
+        Page<Todo> page = todoMapper.pageQuery(todoPageQueryDTO);
+
+        long total = page.getTotal();
+        List<Todo> records = page.getResult();
+        return new PageResult(total, records);
     }
 }

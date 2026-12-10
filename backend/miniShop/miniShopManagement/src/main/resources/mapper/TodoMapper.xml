@@ -21,4 +21,16 @@
         </set>
         where id = #{id}
     </update>
+    <select id="pageQuery" resultType="com.west2online.minishopmanagement.pojo.entity.Todo">
+        select * from todo
+        <where>
+            <if test="title != null and title != ''">
+                and title like concat('%',#{title},'%')
+            </if>
+            <if test="content != null and content != ''">
+                and content like concat('%',#{content},'%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
 </mapper>
