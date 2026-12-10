@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://${cmj.datasource.host}:${cmj.datasource.port}/${cmj.datasource.database}
+    driver-class-name: ${cmj.datasource.driver-class-name}
+    username: ${cmj.datasource.username}
+    password: ${cmj.datasource.password}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

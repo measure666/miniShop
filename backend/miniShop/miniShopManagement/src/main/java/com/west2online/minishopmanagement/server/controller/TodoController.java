@@ -1,0 +1,25 @@
+package com.west2online.minishopmanagement.server.controller;
+
+import com.west2online.minishopmanagement.common.result.Result;
+import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
+import com.west2online.minishopmanagement.server.service.TodoService;
+import jakarta.validation.Valid;
+import org.apache.ibatis.annotations.Delete;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/todo")
+public class TodoController {
+    @Autowired
+    private TodoService todoService;
+
+    @PostMapping
+    public Result add(@Valid @RequestBody TodoDTO todoDTO){
+        todoService.add(todoDTO);
+        return Result.success();
+    }
+
+    
+
+}

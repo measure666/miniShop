@@ -1,0 +1,12 @@
+package com.west2online.minishopmanagement.server.mapper;
+
+import com.west2online.minishopmanagement.pojo.entity.Todo;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface TodoMapper {
+    @Insert("insert into todo(user_id, title, content, status, create_time, update_time) " +
+            "VALUES (#{userId},#{title},#{content},#{status},#{createTime},#{updateTime})")
+    void insert(Todo todo);
+}
