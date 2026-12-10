@@ -28,4 +28,9 @@ public class TodoServiceImpl implements TodoService {
 
         todoMapper.insert(todo);
     }
+
+    @Override
+    public void deleteById(Long id) {
+        todoMapper.deleteById(id);
+    }
 }

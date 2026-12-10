@@ -20,6 +20,10 @@ public class TodoController {
         return Result.success();
     }
 
-    
+    @DeleteMapping
+    public Result deleteById(@RequestParam Long id){
+        todoService.deleteById(id);
+        return Result.success();
+    }
 
 }
