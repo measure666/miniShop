@@ -4,7 +4,6 @@ import com.west2online.minishopmanagement.common.result.Result;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
 import com.west2online.minishopmanagement.server.service.TodoService;
 import jakarta.validation.Valid;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,24 +13,45 @@ public class TodoController {
     @Autowired
     private TodoService todoService;
 
+    /**
+     * 新增待办
+     * @param todoDTO
+     * @return
+     */
     @PostMapping
     public Result add(@Valid @RequestBody TodoDTO todoDTO) {
         todoService.add(todoDTO);
         return Result.success();
     }
 
+    /**
+     * 删除待办
+     * @param id
+     * @return
+     */
     @DeleteMapping
     public Result deleteById(@RequestParam Long id) {
         todoService.deleteById(id);
         return Result.success();
     }
 
+    /**
+     * 更新待办
+     * @param todoDTO
+     * @return
+     */
     @PutMapping
     public Result update(@Valid @RequestBody TodoDTO todoDTO) {
         todoService.update(todoDTO);
         return Result.success();
     }
 
+    /**
+     * 更新待办的状态
+     * @param status
+     * @param id
+     * @return
+     */
     @PutMapping("/status/{status}")
     public Result finishedOrUnfinished(@PathVariable("status") Integer status,@RequestParam Long id) {
         todoService.finishedOrUnfinished(status, id);
