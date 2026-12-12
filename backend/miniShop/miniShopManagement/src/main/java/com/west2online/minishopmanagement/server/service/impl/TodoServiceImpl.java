@@ -3,6 +3,8 @@ package com.west2online.minishopmanagement.server.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.west2online.minishopmanagement.common.constant.StatusConstant;
+import com.west2online.minishopmanagement.common.constant.TodoConstant;
+import com.west2online.minishopmanagement.common.exception.BaseException;
 import com.west2online.minishopmanagement.common.exception.TodoNotFoundException;
 import com.west2online.minishopmanagement.common.result.PageResult;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
@@ -40,7 +42,7 @@ public class TodoServiceImpl implements TodoService {
         int rows = todoMapper.deleteById(id);
 
         if(rows == 0){
-            throw new TodoNotFoundException("待办不存在");
+            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
         }
     }
 
@@ -51,14 +53,25 @@ public class TodoServiceImpl implements TodoService {
 
         todo.setUpdateTime(LocalDateTime.now());
 
-        todoMapper.update(todo);
+        int rows = todoMapper.update(todo);
+
+        if(rows == 0){
+            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+        }
     }
 
     @Override
     public void finishedOrUnfinished(Integer status, Long id) {
+        if(!status.equals(StatusConstant.UNFINISHED)  && !status.equals(StatusConstant.FINISHED)){
+            throw new BaseException(TodoConstant.INVALID_STATUS);
+        }
         Todo todo = Todo.builder().id(id).status(status).updateTime(LocalDateTime.now()).build();
 
-        todoMapper.update(todo);
+        int rows = todoMapper.update(todo);
+
+        if(rows == 0){
+            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+        }
     }
 
     @Override
@@ -75,6 +88,10 @@ public class TodoServiceImpl implements TodoService {
     @Override
     public Todo getById(Long id) {
         Todo todo = todoMapper.getById(id);
+
+        if(todo == null){
+            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+        }
         return todo;
     }
 }
