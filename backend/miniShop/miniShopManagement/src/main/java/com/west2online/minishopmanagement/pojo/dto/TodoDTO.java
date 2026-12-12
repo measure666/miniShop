@@ -16,7 +16,7 @@ public class TodoDTO {
 
     private Long userId;
 
-    @NotBlank
+    @NotBlank(message = "标题不能为空")
     private String title;
 
     private String content;
