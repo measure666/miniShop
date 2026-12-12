@@ -15,9 +15,9 @@ public interface TodoMapper {
     void insert(Todo todo);
 
     @Delete("delete from todo where id = #{id}")
-    void deleteById(Long id);
+    int deleteById(Long id);
 
-    void update(Todo todo);
+    int update(Todo todo);
 
     Page<Todo> pageQuery(TodoPageQueryDTO todoPageQueryDTO);
 

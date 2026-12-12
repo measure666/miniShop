@@ -3,6 +3,7 @@ package com.west2online.minishopmanagement.server.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.west2online.minishopmanagement.common.constant.StatusConstant;
+import com.west2online.minishopmanagement.common.exception.TodoNotFoundException;
 import com.west2online.minishopmanagement.common.result.PageResult;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
 import com.west2online.minishopmanagement.pojo.dto.TodoPageQueryDTO;
@@ -36,7 +37,11 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public void deleteById(Long id) {
-        todoMapper.deleteById(id);
+        int rows = todoMapper.deleteById(id);
+
+        if(rows == 0){
+            throw new TodoNotFoundException("待办不存在");
+        }
     }
 
     @Override
