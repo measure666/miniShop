@@ -1,0 +1,13 @@
+minishop:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: minishop
+    username: your_username
+    password: your_password
+
+  jwt:
+    user-secret-key: "your_base64_secret_key"
+    user-ttl: 1d
+    user-token-name: token

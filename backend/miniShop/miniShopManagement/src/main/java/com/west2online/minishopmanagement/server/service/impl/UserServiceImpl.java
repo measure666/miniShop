@@ -2,6 +2,7 @@ package com.west2online.minishopmanagement.server.service.impl;
 
 import com.west2online.minishopmanagement.common.constant.UserConstant;
 import com.west2online.minishopmanagement.common.exception.UserException;
+import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
 import com.west2online.minishopmanagement.server.mapper.UserMapper;
@@ -35,5 +36,24 @@ public class UserServiceImpl implements UserService {
         user.setUpdateTime(LocalDateTime.now());
 
         userMapper.insert(user);
+    }
+
+    @Override
+    public User login(UserLoginDTO userLoginDTO) {
+        String username = userLoginDTO.getUsername();
+        String password = userLoginDTO.getPassword();
+
+        //查询用户
+        User user = userMapper.getByUsername(username);
+        if(user == null){
+            throw new UserException(UserConstant.LOGIN_ERROR);
+        }
+
+        //密码校验
+        if(!passwordEncoder.matches(password,user.getPassword())){
+            throw new UserException(UserConstant.LOGIN_ERROR);
+        }
+
+        return user;
     }
 }

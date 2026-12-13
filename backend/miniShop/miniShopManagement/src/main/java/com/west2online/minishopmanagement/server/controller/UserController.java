@@ -1,7 +1,11 @@
 package com.west2online.minishopmanagement.server.controller;
 
 import com.west2online.minishopmanagement.common.result.Result;
+import com.west2online.minishopmanagement.common.utils.JwtUtil;
+import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
+import com.west2online.minishopmanagement.pojo.entity.User;
+import com.west2online.minishopmanagement.pojo.vo.UserLoginVO;
 import com.west2online.minishopmanagement.server.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,16 +14,49 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    /**
+     * 用户注册功能
+     * @param userRegisterDTO
+     * @return
+     */
     @PostMapping("/register")
     public Result register(@Valid @RequestBody UserRegisterDTO userRegisterDTO){
         userService.register(userRegisterDTO);
         return Result.success();
+    }
+
+    /**
+     * 用户登录功能
+     * @param userLoginDTO
+     * @return
+     */
+    @PostMapping("/login")
+    public Result<UserLoginVO> login(@Valid @RequestBody UserLoginDTO userLoginDTO){
+        User user = userService.login(userLoginDTO);
+
+        //登录成功后，生成 JWT 令牌
+        String token = jwtUtil.createJwt(user.getId());
+
+        UserLoginVO userLoginVO = UserLoginVO.builder()
+                .id(user.getId())
+                .name(user.getName())
+                .token(token)
+                .username(user.getUsername())
+                .build();
+
+        return Result.success(userLoginVO);
     }
 
 }

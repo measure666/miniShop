@@ -5,10 +5,10 @@ spring:
   profiles:
     active: dev
   datasource:
-    url: jdbc:mysql://${cmj.datasource.host}:${cmj.datasource.port}/${cmj.datasource.database}
-    driver-class-name: ${cmj.datasource.driver-class-name}
-    username: ${cmj.datasource.username}
-    password: ${cmj.datasource.password}
+    url: jdbc:mysql://${minishop.datasource.host}:${minishop.datasource.port}/${minishop.datasource.database}
+    driver-class-name: ${minishop.datasource.driver-class-name}
+    username: ${minishop.datasource.username}
+    password: ${minishop.datasource.password}
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
