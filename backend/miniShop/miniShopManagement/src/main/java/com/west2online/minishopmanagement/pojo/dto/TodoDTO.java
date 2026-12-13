@@ -14,8 +14,6 @@ import lombok.NoArgsConstructor;
 public class TodoDTO {
     private Long id;
 
-    private Long userId;
-
     @NotBlank(message = "标题不能为空")
     private String title;
 

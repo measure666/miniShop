@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.west2online.minishopmanagement.common.constant.StatusConstant;
 import com.west2online.minishopmanagement.common.constant.TodoConstant;
+import com.west2online.minishopmanagement.common.context.BaseContext;
 import com.west2online.minishopmanagement.common.exception.BaseException;
 import com.west2online.minishopmanagement.common.exception.TodoException;
 import com.west2online.minishopmanagement.common.result.PageResult;
@@ -30,6 +31,7 @@ public class TodoServiceImpl implements TodoService {
         Todo todo = new Todo();
         BeanUtils.copyProperties(todoDTO, todo);
 
+        todo.setUserId(BaseContext.getCurrentId());
         todo.setStatus(StatusConstant.UNFINISHED);
         todo.setCreateTime(LocalDateTime.now());
         todo.setUpdateTime(LocalDateTime.now());
@@ -39,7 +41,9 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public void deleteById(Long id) {
-        int rows = todoMapper.deleteById(id);
+        Long userId = BaseContext.getCurrentId();
+
+        int rows = todoMapper.deleteById(id,userId);
 
         if(rows == 0){
             throw new TodoException(TodoConstant.DELETED_ERROR);
@@ -51,6 +55,7 @@ public class TodoServiceImpl implements TodoService {
         Todo todo = new Todo();
         BeanUtils.copyProperties(todoDTO, todo);
 
+        todo.setUserId(BaseContext.getCurrentId());
         todo.setUpdateTime(LocalDateTime.now());
 
         int rows = todoMapper.update(todo);
@@ -65,7 +70,7 @@ public class TodoServiceImpl implements TodoService {
         if(!status.equals(StatusConstant.UNFINISHED)  && !status.equals(StatusConstant.FINISHED)){
             throw new BaseException(TodoConstant.INVALID_STATUS);
         }
-        Todo todo = Todo.builder().id(id).status(status).updateTime(LocalDateTime.now()).build();
+        Todo todo = Todo.builder().id(id).status(status).updateTime(LocalDateTime.now()).userId(BaseContext.getCurrentId()).build();
 
         int rows = todoMapper.update(todo);
 
@@ -76,6 +81,8 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public PageResult pageQuery(TodoPageQueryDTO todoPageQueryDTO) {
+        todoPageQueryDTO.setUserId(BaseContext.getCurrentId());
+
         PageHelper.startPage(todoPageQueryDTO.getPage(), todoPageQueryDTO.getPageSize());
 
         Page<Todo> page = todoMapper.pageQuery(todoPageQueryDTO);
@@ -87,7 +94,9 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public Todo getById(Long id) {
-        Todo todo = todoMapper.getById(id);
+        Long userId = BaseContext.getCurrentId();
+
+        Todo todo = todoMapper.getById(id,userId);
 
         if(todo == null){
             throw new TodoException(TodoConstant.TODO_NOT_FOUND);

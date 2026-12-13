@@ -19,7 +19,7 @@
                 update_time = #{updateTime},
             </if>
         </set>
-        where id = #{id}
+        where id = #{id} and user_id = #{userId}
     </update>
     <select id="pageQuery" resultType="com.west2online.minishopmanagement.pojo.entity.Todo">
         select * from todo
@@ -30,6 +30,7 @@
             <if test="content != null and content != ''">
                 and content like concat('%',#{content},'%')
             </if>
+            and user_id = #{userId}
         </where>
         order by create_time desc
     </select>

@@ -4,6 +4,8 @@ import lombok.Data;
 
 @Data
 public class TodoPageQueryDTO {
+    private Long userId;
+
     private int page;
 
     private int pageSize;

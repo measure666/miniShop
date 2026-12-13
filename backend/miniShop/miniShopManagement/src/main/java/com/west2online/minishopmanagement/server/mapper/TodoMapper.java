@@ -14,13 +14,13 @@ public interface TodoMapper {
             "VALUES (#{userId},#{title},#{content},#{status},#{createTime},#{updateTime})")
     void insert(Todo todo);
 
-    @Delete("delete from todo where id = #{id}")
-    int deleteById(Long id);
+    @Delete("delete from todo where id = #{id} and user_id = #{userId}")
+    int deleteById(Long id, Long userId);
 
     int update(Todo todo);
 
     Page<Todo> pageQuery(TodoPageQueryDTO todoPageQueryDTO);
 
-    @Select("select * from todo where id = #{id}")
-    Todo getById(Long id);
+    @Select("select * from todo where id = #{id} and user_id = #{userId}")
+    Todo getById(Long id, Long userId);
 }
