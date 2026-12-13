@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.dao.DuplicateKeyException;
 
 /**
  * 全局异常处理器
@@ -26,8 +27,13 @@ public class GlobalExceptionHandler {
         return Result.error(ex.getMessage());
     }
 
+    /**
+     * 捕获参数异常
+     * @param ex
+     * @return
+     */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)//400
     public Result exceptionHandler(MethodArgumentNotValidException ex){
         // 1. 获取参数校验结果
         BindingResult bindingResult = ex.getBindingResult();
@@ -45,5 +51,16 @@ public class GlobalExceptionHandler {
 
         // 5. 返回统一错误结果
         return Result.error(message);
+    }
+
+    /**
+     * 捕获数据库唯一键冲突异常
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.CONFLICT)//409
+    public Result<Void> exceptionHandler(DuplicateKeyException ex) {
+        return Result.error("数据已存在，请勿重复添加");
     }
 }

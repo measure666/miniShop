@@ -34,9 +34,6 @@ public class UserServiceImpl implements UserService {
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());
 
-        int rows = userMapper.insert(user);
-        if(rows == 0){
-            throw new UserException(UserConstant.UPDATE_ERROR);
-        }
+        userMapper.insert(user);
     }
 }
