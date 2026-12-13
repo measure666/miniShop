@@ -5,7 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.west2online.minishopmanagement.common.constant.StatusConstant;
 import com.west2online.minishopmanagement.common.constant.TodoConstant;
 import com.west2online.minishopmanagement.common.exception.BaseException;
-import com.west2online.minishopmanagement.common.exception.TodoNotFoundException;
+import com.west2online.minishopmanagement.common.exception.TodoException;
 import com.west2online.minishopmanagement.common.result.PageResult;
 import com.west2online.minishopmanagement.pojo.dto.TodoDTO;
 import com.west2online.minishopmanagement.pojo.dto.TodoPageQueryDTO;
@@ -42,7 +42,7 @@ public class TodoServiceImpl implements TodoService {
         int rows = todoMapper.deleteById(id);
 
         if(rows == 0){
-            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+            throw new TodoException(TodoConstant.DELETED_ERROR);
         }
     }
 
@@ -56,7 +56,7 @@ public class TodoServiceImpl implements TodoService {
         int rows = todoMapper.update(todo);
 
         if(rows == 0){
-            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+            throw new TodoException(TodoConstant.UPDATE_ERROR);
         }
     }
 
@@ -70,7 +70,7 @@ public class TodoServiceImpl implements TodoService {
         int rows = todoMapper.update(todo);
 
         if(rows == 0){
-            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+            throw new TodoException(TodoConstant.UPDATE_ERROR);
         }
     }
 
@@ -90,7 +90,7 @@ public class TodoServiceImpl implements TodoService {
         Todo todo = todoMapper.getById(id);
 
         if(todo == null){
-            throw new TodoNotFoundException(TodoConstant.TODO_NOT_FOUND);
+            throw new TodoException(TodoConstant.TODO_NOT_FOUND);
         }
         return todo;
     }
