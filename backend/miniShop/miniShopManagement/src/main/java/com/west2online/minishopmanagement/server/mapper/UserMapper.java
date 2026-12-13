@@ -1,6 +1,7 @@
 package com.west2online.minishopmanagement.server.mapper;
 
 import com.west2online.minishopmanagement.pojo.entity.User;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -14,5 +15,8 @@ public interface UserMapper {
     @Select("select * from user where username = #{username}")
     User getByUsername(String username);
 
-
+    @Insert("insert into user (name, username, password, phone, sex, create_time, update_time) " +
+            "VALUES " +
+            "(#{name},#{username},#{password},#{phone},#{sex},#{createTime},#{updateTime})")
+    int insert(User user);
 }
