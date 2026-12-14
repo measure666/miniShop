@@ -26,6 +26,11 @@ public class TodoServiceImpl implements TodoService {
     @Autowired
     private TodoMapper todoMapper;
 
+    /**
+     * 新增待办
+     * @param todoDTO
+     * @return
+     */
     @Override
     public void add(TodoDTO todoDTO) {
         Todo todo = new Todo();
@@ -39,6 +44,11 @@ public class TodoServiceImpl implements TodoService {
         todoMapper.insert(todo);
     }
 
+    /**
+     * 删除待办
+     * @param id
+     * @return
+     */
     @Override
     public void deleteById(Long id) {
         Long userId = BaseContext.getCurrentId();
@@ -50,6 +60,11 @@ public class TodoServiceImpl implements TodoService {
         }
     }
 
+    /**
+     * 更新待办
+     * @param todoDTO
+     * @return
+     */
     @Override
     public void update(TodoDTO todoDTO) {
         Todo todo = new Todo();
@@ -65,6 +80,12 @@ public class TodoServiceImpl implements TodoService {
         }
     }
 
+    /**
+     * 更新待办的状态
+     * @param status
+     * @param id
+     * @return
+     */
     @Override
     public void finishedOrUnfinished(Integer status, Long id) {
         if(!status.equals(StatusConstant.UNFINISHED)  && !status.equals(StatusConstant.FINISHED)){
@@ -79,6 +100,11 @@ public class TodoServiceImpl implements TodoService {
         }
     }
 
+    /**
+     * 分页查询
+     * @param todoPageQueryDTO
+     * @return
+     */
     @Override
     public PageResult pageQuery(TodoPageQueryDTO todoPageQueryDTO) {
         todoPageQueryDTO.setUserId(BaseContext.getCurrentId());
@@ -92,6 +118,11 @@ public class TodoServiceImpl implements TodoService {
         return new PageResult(total, records);
     }
 
+    /**
+     * 单条查询
+     * @param id
+     * @return
+     */
     @Override
     public Todo getById(Long id) {
         Long userId = BaseContext.getCurrentId();

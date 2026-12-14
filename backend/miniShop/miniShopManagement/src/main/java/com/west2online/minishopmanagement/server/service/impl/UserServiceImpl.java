@@ -24,6 +24,10 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    /**
+     * 用户注册
+     * @param userRegisterDTO
+     */
     @Override
     public void register(UserRegisterDTO userRegisterDTO) {
         if(userMapper.getByUsername(userRegisterDTO.getUsername()) != null){
@@ -40,6 +44,11 @@ public class UserServiceImpl implements UserService {
         userMapper.insert(user);
     }
 
+    /**
+     * 用户登录
+     * @param userLoginDTO
+     * @return
+     */
     @Override
     public User login(UserLoginDTO userLoginDTO) {
         String username = userLoginDTO.getUsername();
@@ -59,6 +68,10 @@ public class UserServiceImpl implements UserService {
         return user;
     }
 
+    /**
+     * 查询用户基本信息
+     * @return
+     */
     @Override
     public UserInfoVO getInfo() {
         Long id = BaseContext.getCurrentId();

@@ -15,11 +15,21 @@ public interface UserMapper {
     @Select("select * from user where username = #{username}")
     User getByUsername(String username);
 
+    /**
+     * 插入用户
+     * @param user
+     * @return
+     */
     @Insert("insert into user (name, username, password, phone, sex, create_time, update_time) " +
             "VALUES " +
             "(#{name},#{username},#{password},#{phone},#{sex},#{createTime},#{updateTime})")
     int insert(User user);
 
+    /**
+     * 查询用户
+     * @param id
+     * @return
+     */
     @Select("select * from user where id = #{id}")
     User getById(Long id);
 }
