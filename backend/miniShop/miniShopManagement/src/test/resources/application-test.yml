@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    # 每个 Spring 测试上下文使用独立的内存库，兼容 MySQL 的 user 表名。
+    url: jdbc:h2:mem:minishop_${random.uuid};MODE=MySQL;NON_KEYWORDS=USER
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: embedded
+      schema-locations: classpath:test-schema.sql
+
+minishop:
+  jwt:
+    user-token-name: token
+    user-ttl: 30m

@@ -7,9 +7,10 @@
 ## 目录
 
 - [环境版本](#环境版本)
+- [配置说明](#配置说明)
 - [数据库初始化](#数据库初始化)
 - [接口设计](#接口设计)
-- [Apifox 测试用例](#Apifox 测试用例)
+- [Apifox 测试用例](#apifox-测试用例)
 
 
 
@@ -22,6 +23,28 @@
 |  SpringBoot  | 3.5.16 |
 |   MyBatis    | 3.0.5  |
 |    MySql     |   8    |
+
+
+
+## 配置说明
+
+启动前请将 [application-dev.example.yml](./backend/miniShop/miniShopManagement/src/main/resources/application-dev.example.yml) 更名为  `application-dev.yml`  并将以下字段替换
+
+```yaml
+minishop:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: minishop
+    username: your_username # <---- 配置你的数据库账号
+    password: your_password # <---- 配置你的数据库密码
+
+  jwt:
+    user-secret-key: "your_base64_secret_key" # <---- 将密钥签名替换成符合 HS256 要求的密钥
+    user-ttl: 1d # JWT 过期时间，可进行更改，默认为一天
+    user-token-name: token
+```
 
 
 
@@ -43,9 +66,9 @@
 
 **快速跳转**
 
-- [User](#1.User)
+- [User](https://github.com/measure666/miniShop#1user)
 
-- [Todo](#2.Todo)
+- [Todo](https://github.com/measure666/miniShop#2-todo)
 
   ------
 
@@ -489,4 +512,4 @@
 
 ![6](./img/apifox/6.png)
 
-按以上步骤后即可看到测试用例，包含 `/user` 和 `/todo` 的接口功能测试
+按以上步骤后即可看到测试用例，包含 `/user` 和 `/todo` 的接口功能测试用例
