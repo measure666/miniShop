@@ -114,6 +114,10 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    /**
+     * 修改密码
+     * @param userPasswordDTO
+     */
     @Override
     public void updatePassword(UserPasswordDTO userPasswordDTO) {
         Long id = BaseContext.getCurrentId();

@@ -36,6 +36,15 @@ public class UserController {
     }
 
     /**
+     * 用户退出功能
+     * @return
+     */
+    @PostMapping("/logout")
+    public Result<Void> logout() {
+        return Result.success();
+    }
+
+    /**
      * 用户登录功能
      * @param userLoginDTO
      * @return
