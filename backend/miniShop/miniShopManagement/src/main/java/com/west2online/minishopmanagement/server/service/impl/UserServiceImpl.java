@@ -4,6 +4,7 @@ import com.west2online.minishopmanagement.common.constant.UserConstant;
 import com.west2online.minishopmanagement.common.context.BaseContext;
 import com.west2online.minishopmanagement.common.exception.UserException;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
+import com.west2online.minishopmanagement.pojo.dto.UserPasswordDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserUpdateDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
@@ -108,6 +109,30 @@ public class UserServiceImpl implements UserService {
 
         int rows = userMapper.update(user);
 
+        if(rows == 0){
+            throw new UserException(UserConstant.UPDATE_ERROR);
+        }
+    }
+
+    @Override
+    public void updatePassword(UserPasswordDTO userPasswordDTO) {
+        Long id = BaseContext.getCurrentId();
+        User oldUser = userMapper.getById(id);
+        if(oldUser == null){
+            throw new UserException(UserConstant.USER_NOT_FOUND);
+        }
+
+        if(!passwordEncoder.matches(userPasswordDTO.getOldPassword(), oldUser.getPassword())){
+            throw new UserException(UserConstant.OLD_PASSWORD_ERROR);
+        }
+
+        User user = User.builder()
+                .id(id)
+                .password(passwordEncoder.encode(userPasswordDTO.getNewPassword()))
+                .updateTime(LocalDateTime.now())
+                .build();
+
+        int rows = userMapper.update(user);
         if(rows == 0){
             throw new UserException(UserConstant.UPDATE_ERROR);
         }

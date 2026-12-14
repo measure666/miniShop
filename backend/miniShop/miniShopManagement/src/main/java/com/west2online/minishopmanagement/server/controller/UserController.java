@@ -3,6 +3,7 @@ package com.west2online.minishopmanagement.server.controller;
 import com.west2online.minishopmanagement.common.result.Result;
 import com.west2online.minishopmanagement.common.utils.JwtUtil;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
+import com.west2online.minishopmanagement.pojo.dto.UserPasswordDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserUpdateDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
@@ -74,6 +75,17 @@ public class UserController {
     @PutMapping("/info")
     public Result update(@Valid @RequestBody UserUpdateDTO userUpdateDTO){
         userService.update(userUpdateDTO);
+        return Result.success();
+    }
+
+    /**
+     * 修改密码
+     * @param userPasswordDTO
+     * @return
+     */
+    @PutMapping("/password")
+    public Result updatePassword(@Valid @RequestBody UserPasswordDTO userPasswordDTO){
+        userService.updatePassword(userPasswordDTO);
         return Result.success();
     }
 }
