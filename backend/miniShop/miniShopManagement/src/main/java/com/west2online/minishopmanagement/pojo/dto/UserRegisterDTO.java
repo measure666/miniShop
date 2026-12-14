@@ -16,6 +16,7 @@ public class UserRegisterDTO {
     private String username;
 
     @NotBlank(message = "姓名不能为空")
+    @Size(max = 32, message = "姓名长度应不大于32个字符")
     private String name;
 
     @NotBlank(message = "密码不能为空")

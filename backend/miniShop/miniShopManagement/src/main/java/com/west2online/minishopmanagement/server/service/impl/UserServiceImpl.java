@@ -5,6 +5,7 @@ import com.west2online.minishopmanagement.common.context.BaseContext;
 import com.west2online.minishopmanagement.common.exception.UserException;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
+import com.west2online.minishopmanagement.pojo.dto.UserUpdateDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
 import com.west2online.minishopmanagement.pojo.vo.UserInfoVO;
 import com.west2online.minishopmanagement.server.mapper.UserMapper;
@@ -90,5 +91,25 @@ public class UserServiceImpl implements UserService {
                 .build();
 
         return userInfoVO;
+    }
+
+    /**
+     * 更新用户基本信息
+     * @param userUpdateDTO
+     * @return
+     */
+    @Override
+    public void update(UserUpdateDTO userUpdateDTO) {
+        User user = new User();
+        BeanUtils.copyProperties(userUpdateDTO,user);
+
+        user.setId(BaseContext.getCurrentId());
+        user.setUpdateTime(LocalDateTime.now());
+
+        int rows = userMapper.update(user);
+
+        if(rows == 0){
+            throw new UserException(UserConstant.UPDATE_ERROR);
+        }
     }
 }

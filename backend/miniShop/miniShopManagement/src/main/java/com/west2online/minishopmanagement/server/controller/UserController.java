@@ -4,6 +4,7 @@ import com.west2online.minishopmanagement.common.result.Result;
 import com.west2online.minishopmanagement.common.utils.JwtUtil;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
+import com.west2online.minishopmanagement.pojo.dto.UserUpdateDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
 import com.west2online.minishopmanagement.pojo.vo.UserInfoVO;
 import com.west2online.minishopmanagement.pojo.vo.UserLoginVO;
@@ -63,5 +64,16 @@ public class UserController {
     public Result<UserInfoVO> getInfo(){
         UserInfoVO userInfoVO = userService.getInfo();
         return Result.success(userInfoVO);
+    }
+
+    /**
+     * 更新用户基本信息
+     * @param userUpdateDTO
+     * @return
+     */
+    @PutMapping("/info")
+    public Result update(@Valid @RequestBody UserUpdateDTO userUpdateDTO){
+        userService.update(userUpdateDTO);
+        return Result.success();
     }
 }
