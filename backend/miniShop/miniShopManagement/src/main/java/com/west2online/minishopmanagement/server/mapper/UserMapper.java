@@ -19,4 +19,7 @@ public interface UserMapper {
             "VALUES " +
             "(#{name},#{username},#{password},#{phone},#{sex},#{createTime},#{updateTime})")
     int insert(User user);
+
+    @Select("select * from user where id = #{id}")
+    User getById(Long id);
 }

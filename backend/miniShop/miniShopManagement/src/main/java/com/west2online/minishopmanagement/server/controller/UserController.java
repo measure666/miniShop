@@ -5,14 +5,12 @@ import com.west2online.minishopmanagement.common.utils.JwtUtil;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
+import com.west2online.minishopmanagement.pojo.vo.UserInfoVO;
 import com.west2online.minishopmanagement.pojo.vo.UserLoginVO;
 import com.west2online.minishopmanagement.server.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -59,4 +57,13 @@ public class UserController {
         return Result.success(userLoginVO);
     }
 
+    /**
+     * 查询用户基本信息
+     * @return
+     */
+    @GetMapping("/info")
+    public Result<UserInfoVO> getInfo(){
+        UserInfoVO userInfoVO = userService.getInfo();
+        return Result.success(userInfoVO);
+    }
 }

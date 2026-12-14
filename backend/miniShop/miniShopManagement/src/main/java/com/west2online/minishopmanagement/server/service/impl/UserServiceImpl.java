@@ -1,10 +1,12 @@
 package com.west2online.minishopmanagement.server.service.impl;
 
 import com.west2online.minishopmanagement.common.constant.UserConstant;
+import com.west2online.minishopmanagement.common.context.BaseContext;
 import com.west2online.minishopmanagement.common.exception.UserException;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
 import com.west2online.minishopmanagement.pojo.dto.UserRegisterDTO;
 import com.west2online.minishopmanagement.pojo.entity.User;
+import com.west2online.minishopmanagement.pojo.vo.UserInfoVO;
 import com.west2online.minishopmanagement.server.mapper.UserMapper;
 import com.west2online.minishopmanagement.server.service.UserService;
 import org.springframework.beans.BeanUtils;
@@ -55,5 +57,25 @@ public class UserServiceImpl implements UserService {
         }
 
         return user;
+    }
+
+    @Override
+    public UserInfoVO getInfo() {
+        Long id = BaseContext.getCurrentId();
+        User user = userMapper.getById(id);
+
+        if(user == null){
+            throw new UserException(UserConstant.USER_NOT_FOUND);
+        }
+
+        UserInfoVO userInfoVO = UserInfoVO.builder()
+                .id(id)
+                .name(user.getName())
+                .username(user.getUsername())
+                .phone(user.getPhone())
+                .sex(user.getSex())
+                .build();
+
+        return userInfoVO;
     }
 }

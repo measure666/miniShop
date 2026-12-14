@@ -73,6 +73,11 @@ public class TodoController {
         return Result.success(pageResult);
     }
 
+    /**
+     * 单条查询
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     public Result<Todo> getById(@PathVariable Long id){
         Todo todo = todoService.getById(id);
