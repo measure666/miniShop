@@ -7,12 +7,11 @@
 ## 目录
 
 - [环境版本](#环境版本)
-
 - [数据库初始化](#数据库初始化)
-
 - [接口设计](#接口设计)
+- [Apifox 测试用例](#Apifox 测试用例)
 
-  
+
 
 ## 环境版本
 
@@ -22,12 +21,21 @@
 |    Maven     | 3.9.14 |
 |  SpringBoot  | 3.5.16 |
 |   MyBatis    | 3.0.5  |
+|    MySql     |   8    |
 
 
 
 ## 数据库初始化
 
-字段表设计详细请看 [数据库文档设计](.\docs\数据库\数据库设计文档.md)
+字段表设计详细请看 [数据库文档设计](./docs/数据库/数据库设计文档.md)
+
+### 在本机 (windows) 导入 [miniShop.sql](./docs/数据库/miniShop.sql) 步骤
+
+打开 `MySQL Workbench 8.0 CE` 后
+
+![1](./img/sql/1.png)
+
+![2](./img/sql/2.png)
 
 
 
@@ -35,13 +43,15 @@
 
 **快速跳转**
 
-- [User](#1. User)
+- [User](#1.User)
 
 - [Todo](#2.Todo)
 
+  ------
+
   
 
-### 1. User
+### 1.User
 
 #### 1.1 用户注册功能
 
@@ -458,3 +468,25 @@
   | \|-status     |    Integer    |   必须   |        |    待办状态    |
   | \|-createTime | LocalDateTime |   必须   |        |  待办创建时间  |
   | \|-updateTime | LocalDateTime |   必须   |        |  待办更新时间  |
+
+
+
+## Apifox 测试用例
+
+将 [MiniShop.apifox.json](./docs/apifox/MiniShop.apifox.json) 导入 apifox 即可查看
+
+### 详细步骤
+
+![1](./img/apifox/1.png)
+
+![2](./img/apifox/2.png)
+
+![3](./img/apifox/3.png)
+
+![4](./img/apifox/4.png)
+
+![5](./img/apifox/5.png)
+
+![6](./img/apifox/6.png)
+
+按以上步骤后即可看到测试用例，包含 `/user` 和 `/todo` 的接口功能测试
