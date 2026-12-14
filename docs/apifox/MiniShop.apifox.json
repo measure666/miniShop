@@ -1,0 +1,4926 @@
+{
+  "apifoxProject": "1.0.0",
+  "$schema": {
+    "app": "apifox",
+    "type": "project",
+    "version": "1.2.0"
+  },
+  "info": {
+    "name": "MiniShop",
+    "description": "",
+    "mockRule": {
+      "rules": [],
+      "enableSystemRule": true
+    }
+  },
+  "projectSetting": {
+    "id": "9196319",
+    "auth": {},
+    "securityScheme": {},
+    "gateway": [],
+    "language": "zh-CN",
+    "apiStatuses": [
+      "developing",
+      "testing",
+      "released",
+      "deprecated"
+    ],
+    "mockSettings": {},
+    "preProcessors": [],
+    "postProcessors": [],
+    "advancedSettings": {
+      "allowAutomationWriteAutomationCreatedSprintBranch": true,
+      "enableJsonc": false,
+      "enableBigint": false,
+      "responseValidate": true,
+      "enableTestScenarioSetting": false,
+      "enableYAPICompatScript": false,
+      "isDefaultUrlEncoding": 2,
+      "publishedDocUrlRules": {
+        "defaultRule": "RESOURCE_KEY_ONLY",
+        "resourceKeyStandard": "NEW"
+      }
+    },
+    "initialDisabledMockIds": [],
+    "servers": [
+      {
+        "id": "default",
+        "name": "默认服务",
+        "importSourceServerId": "8768893",
+        "moduleId": 9049792
+      },
+      {
+        "id": "9049811",
+        "name": "默认服务",
+        "moduleId": 9049811,
+        "importSourceServerId": "9030224"
+      }
+    ],
+    "cloudMock": {
+      "enable": false,
+      "security": "free",
+      "tokenKey": "apifoxToken",
+      "isCreatedAutomaticallyByDefaultConfigFromAdmin": true
+    }
+  },
+  "apiCollection": [
+    {
+      "name": "根目录",
+      "id": 101766742,
+      "auth": {
+        "type": "noauth"
+      },
+      "securityScheme": {},
+      "parentId": 0,
+      "serverId": "",
+      "description": "",
+      "identityPattern": {
+        "httpApi": {
+          "type": "methodAndPath",
+          "bodyType": "",
+          "fields": []
+        }
+      },
+      "shareSettings": {},
+      "visibility": "SHARED",
+      "moduleId": 9049811,
+      "preProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "postProcessors": [
+        {
+          "id": "inheritProcessors",
+          "type": "inheritProcessors",
+          "data": {}
+        }
+      ],
+      "inheritPostProcessors": {},
+      "inheritPreProcessors": {},
+      "items": [
+        {
+          "name": "待办管理",
+          "id": 101766743,
+          "auth": {},
+          "securityScheme": {},
+          "parentId": 0,
+          "serverId": "",
+          "description": "",
+          "identityPattern": {
+            "httpApi": {
+              "type": "inherit",
+              "bodyType": "",
+              "fields": []
+            }
+          },
+          "shareSettings": {},
+          "visibility": "INHERITED",
+          "moduleId": 9049811,
+          "preProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "postProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "inheritPostProcessors": {},
+          "inheritPreProcessors": {},
+          "items": [
+            {
+              "name": "新增待办",
+              "api": {
+                "id": "548100676",
+                "method": "post",
+                "path": "/todo",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "EpUsGAMqlg",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "98OzqPlp7A",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "124088600",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "124088600",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n  \"title\": \"测试标题\",\r\n  \"content\": \"\"\r\n}"
+                    }
+                  ],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 6,
+                "cases": [
+                  {
+                    "id": 441754779,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "124088600",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "3QKlrvclAF",
+                          "relatedName": "Content-Type",
+                          "relatedId": "EpUsGAMqlg",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "jDf4ISP7w8",
+                          "relatedName": "token",
+                          "relatedId": "98OzqPlp7A",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"title\": \"测试标题\",\r\n  \"content\": \"验证新增接口\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754849,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "标题为空",
+                    "responseId": "124088600",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "0sFZ5SF2nU",
+                          "relatedName": "Content-Type",
+                          "relatedId": "EpUsGAMqlg",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "sdZ43LOier",
+                          "relatedName": "token",
+                          "relatedId": "98OzqPlp7A",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"title\": \"\",\r\n  \"content\": \"验证新增接口\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754936,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "内容为空时新增成功",
+                    "responseId": "124088600",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "766kGmvQSg",
+                          "relatedName": "Content-Type",
+                          "relatedId": "EpUsGAMqlg",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "kVT753IGEI",
+                          "relatedName": "token",
+                          "relatedId": "98OzqPlp7A",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"title\": \"测试标题\",\r\n  \"content\": \"\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "根据id删除待办",
+              "api": {
+                "id": "548100677",
+                "method": "delete",
+                "path": "/todo",
+                "parameters": {
+                  "query": [
+                    {
+                      "id": "EdJizeFDpN",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "9",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      }
+                    }
+                  ],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "uZu3FFM7MQ",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "oSqu0SVkPO",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "119411430",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "119411430",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 12,
+                "cases": [
+                  {
+                    "id": 441755032,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "119411430",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "ly222q5Edr",
+                          "relatedName": "id",
+                          "relatedId": "EdJizeFDpN",
+                          "value": "7",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "oLzUM3lCOb",
+                          "relatedName": "Content-Type",
+                          "relatedId": "uZu3FFM7MQ",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "lhZKjQX6vU",
+                          "relatedName": "token",
+                          "relatedId": "oSqu0SVkPO",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755034,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "删除不存在的待办",
+                    "responseId": "119411430",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "rVcwKkYrJ6",
+                          "relatedName": "id",
+                          "relatedId": "EdJizeFDpN",
+                          "value": "9",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "D3sq5rXQL5",
+                          "relatedName": "Content-Type",
+                          "relatedId": "uZu3FFM7MQ",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "rl2NThe27N",
+                          "relatedName": "token",
+                          "relatedId": "oSqu0SVkPO",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441756350,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "其它用户无法删除别人的待办",
+                    "responseId": "119411430",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "3LSw4kJIV8",
+                          "relatedName": "id",
+                          "relatedId": "EdJizeFDpN",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "5ow82rBZFX",
+                          "relatedName": "Content-Type",
+                          "relatedId": "uZu3FFM7MQ",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "nyXxiiPmUx",
+                          "relatedName": "token",
+                          "relatedId": "oSqu0SVkPO",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改待办",
+              "api": {
+                "id": "548100678",
+                "method": "put",
+                "path": "/todo",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "NmLHfQaClM",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "TThmBXppse",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "185025320",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "185025320",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n  \"id\": 9,\r\n  \"title\": \"测试标题\",\r\n  \"content\": \"修改内容\"\r\n}"
+                    }
+                  ],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 18,
+                "cases": [
+                  {
+                    "id": 441755057,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "185025320",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "kVE05p668n",
+                          "relatedName": "Content-Type",
+                          "relatedId": "NmLHfQaClM",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "iEMXc3fdVU",
+                          "relatedName": "token",
+                          "relatedId": "TThmBXppse",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"id\": 6,\r\n  \"title\": \"修改测试标题\",\r\n  \"content\": \"修改内容\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755081,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "标题为空",
+                    "responseId": "185025320",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "aLd9niTKi4",
+                          "relatedName": "Content-Type",
+                          "relatedId": "NmLHfQaClM",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "IMEdKvlTpw",
+                          "relatedName": "token",
+                          "relatedId": "TThmBXppse",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"id\": 6,\r\n  \"title\": \"\",\r\n  \"content\": \"修改内容\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755096,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "不存在的待办",
+                    "responseId": "185025320",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "p9wSc8iA2r",
+                          "relatedName": "Content-Type",
+                          "relatedId": "NmLHfQaClM",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "ztwL5TDs97",
+                          "relatedName": "token",
+                          "relatedId": "TThmBXppse",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"id\": 9,\r\n  \"title\": \"测试标题\",\r\n  \"content\": \"修改内容\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441756383,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "其它用户不能修改别人的待办",
+                    "responseId": "185025320",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "FcpLfuvYQC",
+                          "relatedName": "Content-Type",
+                          "relatedId": "NmLHfQaClM",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "fdG3iuxVDc",
+                          "relatedName": "token",
+                          "relatedId": "TThmBXppse",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n  \"id\": 6,\r\n  \"title\": \"修改标题\",\r\n  \"content\": \"修改内容\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改待办状态",
+              "api": {
+                "id": "548100679",
+                "method": "put",
+                "path": "/todo/status/{status}",
+                "parameters": {
+                  "query": [
+                    {
+                      "id": "g3c7WjhmXl",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "9",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      }
+                    }
+                  ],
+                  "path": [
+                    {
+                      "id": "status#0",
+                      "name": "status",
+                      "required": true,
+                      "enable": true,
+                      "description": "0 未完成，1 已完成",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "example": "0"
+                    }
+                  ],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "8KEFwqHEUb",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "HxvmYDF108",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "110091625",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "110091625",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 24,
+                "cases": [
+                  {
+                    "id": 441755155,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功，将待办设置为已完成",
+                    "responseId": "110091625",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "ShBkqR7HjP",
+                          "relatedName": "id",
+                          "relatedId": "g3c7WjhmXl",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "563F0Ybuf6",
+                          "relatedName": "Content-Type",
+                          "relatedId": "8KEFwqHEUb",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "vENrGdAfAh",
+                          "relatedName": "token",
+                          "relatedId": "HxvmYDF108",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "status#0",
+                          "name": "status",
+                          "relatedName": "status",
+                          "relatedId": "status#0",
+                          "value": "1",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755173,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功，将待办设置为未完成",
+                    "responseId": "110091625",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "DN2HApN7sK",
+                          "relatedName": "id",
+                          "relatedId": "g3c7WjhmXl",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "lhOpgH7dzQ",
+                          "relatedName": "Content-Type",
+                          "relatedId": "8KEFwqHEUb",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "qNmkbb1sNY",
+                          "relatedName": "token",
+                          "relatedId": "HxvmYDF108",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "status#0",
+                          "name": "status",
+                          "relatedName": "status",
+                          "relatedId": "status#0",
+                          "value": "0",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755194,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "不存在的待办",
+                    "responseId": "110091625",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "NElnNX6DKs",
+                          "relatedName": "id",
+                          "relatedId": "g3c7WjhmXl",
+                          "value": "9",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "ZBmrIaug45",
+                          "relatedName": "Content-Type",
+                          "relatedId": "8KEFwqHEUb",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "7CRqJZF39B",
+                          "relatedName": "token",
+                          "relatedId": "HxvmYDF108",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "status#0",
+                          "name": "status",
+                          "relatedName": "status",
+                          "relatedId": "status#0",
+                          "value": "0",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441756389,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "其它用户不能修改别人的待办状态",
+                    "responseId": "110091625",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "sBUXh36Nmh",
+                          "relatedName": "id",
+                          "relatedId": "g3c7WjhmXl",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "adVP1sJ23Q",
+                          "relatedName": "Content-Type",
+                          "relatedId": "8KEFwqHEUb",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "KOOquBQJsN",
+                          "relatedName": "token",
+                          "relatedId": "HxvmYDF108",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "status#0",
+                          "name": "status",
+                          "relatedName": "status",
+                          "relatedId": "status#0",
+                          "value": "0",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "分页查询待办",
+              "api": {
+                "id": "548100680",
+                "method": "get",
+                "path": "/todo/page",
+                "parameters": {
+                  "query": [
+                    {
+                      "id": "RKahWyds4b",
+                      "name": "page",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "1",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      }
+                    },
+                    {
+                      "id": "cbeA85V8M0",
+                      "name": "pageSize",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "10",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      }
+                    },
+                    {
+                      "id": "U6Kye7jCab",
+                      "name": "content",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "",
+                      "type": "string"
+                    },
+                    {
+                      "id": "crObZH5gdr",
+                      "name": "title",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "mj",
+                      "type": "string"
+                    }
+                  ],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "meoFZmp5MB",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "43YEYyu7sq",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "115854643",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":{\"total\":3,\"records\":[{\"id\":4,\"userId\":3,\"title\":\"复习 Java\",\"content\":\"整理本周课程笔记\",\"status\":0,\"createTime\":\"2026-12-10T14:47:08\",\"updateTime\":\"2026-12-10T14:47:08\"},{\"id\":2,\"userId\":3,\"title\":\"完成接口练习\",\"content\":\"验证分页查询\",\"status\":1,\"createTime\":\"2026-12-09T18:00:36\",\"updateTime\":\"2026-12-10T15:31:28\"},{\"id\":1,\"userId\":3,\"title\":\"阅读资料\",\"content\":\"了解数据库索引\",\"status\":0,\"createTime\":\"2026-12-09T17:59:53\",\"updateTime\":\"2026-12-09T17:59:53\"}]}}",
+                    "responseId": "115854643",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 30,
+                "cases": [
+                  {
+                    "id": 441755247,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "分页查询（每页 10 条）",
+                    "responseId": "115854643",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "C9N7maWb8A",
+                          "relatedId": "RKahWyds4b",
+                          "relatedName": "page",
+                          "value": "1",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "t38HC3vTBU",
+                          "relatedId": "cbeA85V8M0",
+                          "relatedName": "pageSize",
+                          "value": "10",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "tyRvEg0tzI",
+                          "relatedId": "U6Kye7jCab",
+                          "relatedName": "content",
+                          "value": "",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "2Q9SNDIufD",
+                          "relatedId": "crObZH5gdr",
+                          "relatedName": "title",
+                          "value": "",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "nFLebfGfgZ",
+                          "relatedId": "meoFZmp5MB",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "4O75hsqa8l",
+                          "relatedId": "43YEYyu7sq",
+                          "relatedName": "token",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755312,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "分页查询（每页 1 条）",
+                    "responseId": "115854643",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "bLKiRRaw9s",
+                          "relatedName": "page",
+                          "relatedId": "RKahWyds4b",
+                          "value": "1",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "mBs2mSjkrU",
+                          "relatedName": "pageSize",
+                          "relatedId": "cbeA85V8M0",
+                          "value": "1",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "vjKHuO3XeE",
+                          "relatedName": "content",
+                          "relatedId": "U6Kye7jCab",
+                          "value": "",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "oqHF6eXUys",
+                          "relatedName": "title",
+                          "relatedId": "crObZH5gdr",
+                          "value": "",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "header": [
+                        {
+                          "id": "1cFYeobpeO",
+                          "relatedName": "Content-Type",
+                          "relatedId": "meoFZmp5MB",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "RhcdTivRJm",
+                          "relatedName": "token",
+                          "relatedId": "43YEYyu7sq",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755411,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "筛选查询",
+                    "responseId": "115854643",
+                    "parameters": {
+                      "query": [
+                        {
+                          "id": "gIpL5478hd",
+                          "relatedId": "RKahWyds4b",
+                          "relatedName": "page",
+                          "value": "1",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "uq5CcCl1u6",
+                          "relatedId": "cbeA85V8M0",
+                          "relatedName": "pageSize",
+                          "value": "10",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "eOM54jLhET",
+                          "relatedId": "U6Kye7jCab",
+                          "relatedName": "content",
+                          "value": "mj",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "3aW9u9QuPE",
+                          "relatedId": "crObZH5gdr",
+                          "relatedName": "title",
+                          "value": "mj",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "7qBRNzaxxa",
+                          "relatedId": "meoFZmp5MB",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "93V1k0IJHV",
+                          "relatedId": "43YEYyu7sq",
+                          "relatedName": "token",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "查询单条待办",
+              "api": {
+                "id": "548100681",
+                "method": "get",
+                "path": "/todo/{id}",
+                "parameters": {
+                  "query": [],
+                  "path": [
+                    {
+                      "id": "id#0",
+                      "name": "id",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "type": "integer",
+                      "schema": {
+                        "type": "integer"
+                      },
+                      "example": "6"
+                    }
+                  ],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "4owIXKlXdm",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "Iyq0IvsvCe",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "158475835",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":{\"id\":6,\"userId\":3,\"title\":\"整理课程笔记\",\"content\":\"复习今天的 Java 课程\",\"status\":0,\"createTime\":\"2026-12-14T19:13:35\",\"updateTime\":\"2026-12-14T19:18:06\"}}",
+                    "responseId": "158475835",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 36,
+                "cases": [
+                  {
+                    "id": 441755523,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "158475835",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "7lS48E7rAM",
+                          "relatedName": "Content-Type",
+                          "relatedId": "4owIXKlXdm",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "FR2wfAMrrj",
+                          "relatedName": "token",
+                          "relatedId": "Iyq0IvsvCe",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "name": "id",
+                          "relatedName": "id",
+                          "relatedId": "id#0",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441755788,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "查询不存在的待办",
+                    "responseId": "158475835",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "Y5qns44rZ0",
+                          "relatedName": "Content-Type",
+                          "relatedId": "4owIXKlXdm",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "XxX62jOpKz",
+                          "relatedName": "token",
+                          "relatedId": "Iyq0IvsvCe",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "name": "id",
+                          "relatedName": "id",
+                          "relatedId": "id#0",
+                          "value": "9",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441756445,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "其它用户无法查看别人的待办",
+                    "responseId": "158475835",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "3mIxLgBhKw",
+                          "relatedName": "Content-Type",
+                          "relatedId": "4owIXKlXdm",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "asN7FrNNLq",
+                          "relatedName": "token",
+                          "relatedId": "Iyq0IvsvCe",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": [
+                        {
+                          "id": "id#0",
+                          "name": "id",
+                          "relatedName": "id",
+                          "relatedId": "id#0",
+                          "value": "6",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            }
+          ]
+        },
+        {
+          "name": "用户管理",
+          "id": 101766744,
+          "auth": {},
+          "securityScheme": {},
+          "parentId": 0,
+          "serverId": "",
+          "description": "",
+          "identityPattern": {
+            "httpApi": {
+              "type": "inherit",
+              "bodyType": "",
+              "fields": []
+            }
+          },
+          "shareSettings": {},
+          "visibility": "INHERITED",
+          "moduleId": 9049811,
+          "preProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "postProcessors": [
+            {
+              "id": "inheritProcessors",
+              "type": "inheritProcessors",
+              "data": {}
+            }
+          ],
+          "inheritPostProcessors": {},
+          "inheritPreProcessors": {},
+          "items": [
+            {
+              "name": "用户注册",
+              "api": {
+                "id": "548100682",
+                "method": "post",
+                "path": "/user/register",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "rOwcYiBLq2",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "189252404",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "189252404",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  },
+                  {
+                    "name": "用户名重复",
+                    "data": "{\"code\":0,\"msg\":\"该用户名已存在\",\"data\":null}",
+                    "responseId": "189252404",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}"
+                    }
+                  ],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 6,
+                "cases": [
+                  {
+                    "id": 441751653,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "Zv4wdJb6vJ",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441751694,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名重复",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "vRR1EpktsA",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441751846,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名过短",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "y1OND7tIBh",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"abc\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441751954,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名过长",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "50oJab3LQF",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752184,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名为空字符串",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "msSOaUn9mY",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752185,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名为空格",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "fj5iflbgXN",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"  \",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752280,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "密码过短",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "ZC0vtWeMVR",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"abc12\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752306,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "密码过长",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "hZmRD6NFHY",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752363,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "密码为空字符串",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "PsA0U7Daqm",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752406,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "密码为空格",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "cI7c2zwo6Q",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \" \",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752886,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "姓名为空字符串",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "gvbasiFsnC",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752944,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "姓名为空格",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "OfTn2A2mUG",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \" \",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752964,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "姓名过长",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "lmuZ7fC1mq",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441752981,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "手机号长度不足",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "6W6WOt8zp8",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"1300000000\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441753478,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "手机号为空字符串",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "Laa2JJtgGc",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"\",\r\n    \"sex\": \"男\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441753499,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "手机号为空格",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "4XeW5RG53i",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \" \",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441753958,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "手机号包含字母或其它符号",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "fLClA1ooVC",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"1300000000A\",\r\n    \"sex\": \"男\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441753994,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "性别为空字符串",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "Yjdt8YcAFi",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754000,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "性别为空格",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "sKsfJUUigY",
+                          "relatedId": "rOwcYiBLq2",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"  \"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754045,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "性别错误",
+                    "responseId": "189252404",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "kIDbUyFlQX",
+                          "relatedName": "Content-Type",
+                          "relatedId": "rOwcYiBLq2",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\",\r\n    \"name\": \"测试用户\",\r\n    \"phone\": \"13000000000\",\r\n    \"sex\": \"沃尔玛购物袋\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "用户登录",
+              "api": {
+                "id": "548100683",
+                "method": "post",
+                "path": "/user/login",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "uOIdXBd3jn",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "165745387",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":{\"id\":3,\"username\":\"demo_user\",\"name\":\"测试用户\",\"token\":\"example-token\"}}",
+                    "responseId": "165745387",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\"\r\n}"
+                    }
+                  ],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 12,
+                "cases": [
+                  {
+                    "id": 441754362,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "165745387",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "ldBRXQOSD9",
+                          "relatedId": "uOIdXBd3jn",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"DemoOnly_123\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754386,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "密码错误",
+                    "responseId": "165745387",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "Lr1tqgzgXY",
+                          "relatedId": "uOIdXBd3jn",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_user\",\r\n    \"password\": \"WrongDemo_123\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754407,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "用户名错误",
+                    "responseId": "165745387",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "UeoAGIXvLR",
+                          "relatedName": "Content-Type",
+                          "relatedId": "uOIdXBd3jn",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"username\": \"demo_missing\",\r\n    \"password\": \"DemoOnly_123\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [
+                  {
+                    "type": "extractor",
+                    "data": {
+                      "variableName": "token",
+                      "variableType": "environment",
+                      "subject": "responseJson",
+                      "template": "",
+                      "expression": "$.data.token",
+                      "extractSettings": {
+                        "expression": "$.data.token",
+                        "continueExtractorSettings": {
+                          "isContinueExtractValue": false,
+                          "JsonArrayValueIndexValue": ""
+                        }
+                      }
+                    },
+                    "defaultEnable": false,
+                    "enable": true,
+                    "id": "RUudAMDP8VZQp9A3S3fOQCdz2IlU0OJd"
+                  }
+                ],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "查询用户信息",
+              "api": {
+                "id": "548100684",
+                "method": "get",
+                "path": "/user/info",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "EnBDM20UDd",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "Jo6SmEeM2Z",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "183029718",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":{\"id\":3,\"username\":\"demo_user\",\"name\":\"测试用户\",\"phone\":\"13000000000\",\"sex\":\"男\"}}",
+                    "responseId": "183029718",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 18,
+                "cases": [
+                  {
+                    "id": 441754512,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "183029718",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "fPsa21TrQJ",
+                          "relatedName": "Content-Type",
+                          "relatedId": "EnBDM20UDd",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "GTZ8QD1OWp",
+                          "relatedName": "token",
+                          "relatedId": "Jo6SmEeM2Z",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754567,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "失败，未登录",
+                    "responseId": "183029718",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "NGFDTlIDy2",
+                          "relatedName": "Content-Type",
+                          "relatedId": "EnBDM20UDd",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "4vVh58fFSE",
+                          "relatedName": "token",
+                          "relatedId": "Jo6SmEeM2Z",
+                          "value": "{{token}}",
+                          "enable": false,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改用户信息",
+              "api": {
+                "id": "548100685",
+                "method": "put",
+                "path": "/user/info",
+                "parameters": {
+                  "query": [],
+                  "path": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "ITpy17EHXU",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "Kna13cIJVt",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "105373781",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "105373781",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "required": true,
+                  "mediaType": "",
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n    \"name\": \"测试用户改名\",\r\n    \"phone\": \"13000000001\",\r\n    \"sex\": \"女\"\r\n}"
+                    }
+                  ],
+                  "oasExtensions": ""
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 24,
+                "cases": [
+                  {
+                    "id": 441754628,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "105373781",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "mieoYKDrkg",
+                          "relatedName": "Content-Type",
+                          "relatedId": "ITpy17EHXU",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "yTpwZgIDz2",
+                          "relatedName": "token",
+                          "relatedId": "Kna13cIJVt",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"name\": \"测试用户改名\",\r\n    \"phone\": \"13000000001\",\r\n    \"sex\": \"女\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754633,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "姓名为空格",
+                    "responseId": "105373781",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "bkjLWYzroL",
+                          "relatedName": "Content-Type",
+                          "relatedId": "ITpy17EHXU",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "2HJxgyHbzz",
+                          "relatedName": "token",
+                          "relatedId": "Kna13cIJVt",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"name\": \" \",\r\n    \"phone\": \"13000000001\",\r\n    \"sex\": \"女\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754654,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "手机格式不对",
+                    "responseId": "105373781",
+                    "parameters": {
+                      "query": [],
+                      "path": [],
+                      "cookie": [],
+                      "header": [
+                        {
+                          "id": "ey6S69vEyu",
+                          "relatedId": "ITpy17EHXU",
+                          "relatedName": "Content-Type",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "X66F73Yyxx",
+                          "relatedId": "Kna13cIJVt",
+                          "relatedName": "token",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ]
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"name\": \"测试用户改名\",\r\n    \"phone\": \"1300000000\",\r\n    \"sex\": \"女\"\r\n}",
+                      "generateMode": "normal"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754672,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "性别不对",
+                    "responseId": "105373781",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "EoZqEcoDnE",
+                          "relatedName": "Content-Type",
+                          "relatedId": "ITpy17EHXU",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "IjENbba8pD",
+                          "relatedName": "token",
+                          "relatedId": "Kna13cIJVt",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"name\": \"测试用户改名\",\r\n    \"phone\": \"13000000001\",\r\n    \"sex\": \"123\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "用户退出",
+              "api": {
+                "id": "548100686",
+                "method": "post",
+                "path": "/user/logout",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "SI8cidP883",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "RBzn6unzds",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "166372292",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "166372292",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "none",
+                  "parameters": [],
+                  "examples": [],
+                  "mediaType": "",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 30,
+                "cases": [
+                  {
+                    "id": 441754682,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "166372292",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "pcPooD83lC",
+                          "relatedName": "Content-Type",
+                          "relatedId": "SI8cidP883",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "jDdGeFOxTM",
+                          "relatedName": "token",
+                          "relatedId": "RBzn6unzds",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "",
+                      "type": "none"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            },
+            {
+              "name": "修改密码",
+              "api": {
+                "id": "548100687",
+                "method": "put",
+                "path": "/user/password",
+                "parameters": {
+                  "path": [],
+                  "query": [],
+                  "cookie": [],
+                  "header": [
+                    {
+                      "id": "SI8cidP883",
+                      "name": "Content-Type",
+                      "required": false,
+                      "enable": true,
+                      "description": "",
+                      "example": "application/json",
+                      "type": "string"
+                    },
+                    {
+                      "id": "RBzn6unzds",
+                      "name": "token",
+                      "required": true,
+                      "enable": true,
+                      "description": "",
+                      "example": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "auth": {},
+                "securityScheme": {},
+                "commonParameters": {
+                  "query": [],
+                  "body": [],
+                  "cookie": [],
+                  "header": []
+                },
+                "responses": [
+                  {
+                    "id": "112920946",
+                    "code": 200,
+                    "name": "成功",
+                    "headers": [],
+                    "jsonSchema": {
+                      "type": "object",
+                      "properties": {},
+                      "x-apifox-orders": []
+                    },
+                    "itemSchema": {},
+                    "description": "",
+                    "contentType": "json",
+                    "mediaType": ""
+                  }
+                ],
+                "responseExamples": [
+                  {
+                    "name": "成功",
+                    "data": "{\"code\":1,\"msg\":null,\"data\":null}",
+                    "responseId": "112920946",
+                    "description": "",
+                    "oasKey": "",
+                    "oasExtensions": ""
+                  }
+                ],
+                "requestBody": {
+                  "type": "application/json",
+                  "parameters": [],
+                  "jsonSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "x-apifox-orders": []
+                  },
+                  "examples": [
+                    {
+                      "mediaType": "application/json",
+                      "value": "{\r\n    \"oldPassword\": \"DemoOnly_123\",\r\n    \"newPassword\": \"DemoOnly_456\"\r\n}"
+                    }
+                  ],
+                  "mediaType": "",
+                  "oasExtensions": "",
+                  "required": true,
+                  "additionalContentTypes": []
+                },
+                "description": "",
+                "tags": [],
+                "status": "developing",
+                "serverId": "",
+                "operationId": "",
+                "sourceUrl": "",
+                "ordering": 36,
+                "cases": [
+                  {
+                    "id": 441754699,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "成功",
+                    "responseId": "112920946",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "QB1omcTydi",
+                          "relatedName": "Content-Type",
+                          "relatedId": "SI8cidP883",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "IYi1tlQgl8",
+                          "relatedName": "token",
+                          "relatedId": "RBzn6unzds",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"oldPassword\": \"DemoOnly_123\",\r\n    \"newPassword\": \"DemoOnly_456\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  },
+                  {
+                    "id": 441754766,
+                    "type": "DEBUG_CASE",
+                    "path": null,
+                    "name": "原密码错误",
+                    "responseId": "112920946",
+                    "parameters": {
+                      "query": [],
+                      "header": [
+                        {
+                          "id": "e7wAKepQal",
+                          "relatedName": "Content-Type",
+                          "relatedId": "SI8cidP883",
+                          "value": "application/json",
+                          "enable": true,
+                          "isDelete": false
+                        },
+                        {
+                          "id": "LQ6hQtPuaX",
+                          "relatedName": "token",
+                          "relatedId": "RBzn6unzds",
+                          "value": "{{token}}",
+                          "enable": true,
+                          "isDelete": false
+                        }
+                      ],
+                      "cookie": [],
+                      "path": []
+                    },
+                    "commonParameters": {
+                      "query": [],
+                      "body": [],
+                      "header": [],
+                      "cookie": []
+                    },
+                    "requestBody": {
+                      "parameters": [],
+                      "data": "{\r\n    \"oldPassword\": \"WrongDemo_123\",\r\n    \"newPassword\": \"DemoOnly_456\"\r\n}",
+                      "type": "application/json"
+                    },
+                    "auth": {},
+                    "securityScheme": {},
+                    "advancedSettings": {
+                      "disabledSystemHeaders": {},
+                      "isDefaultUrlEncoding": 2,
+                      "disableUrlEncoding": false
+                    },
+                    "requestResult": "",
+                    "visibility": "INHERITED",
+                    "moduleId": 9049811,
+                    "categoryId": 0,
+                    "tagIds": [],
+                    "apiTestDataList": [],
+                    "preProcessors": [],
+                    "postProcessors": [],
+                    "inheritPostProcessors": {},
+                    "inheritPreProcessors": {}
+                  }
+                ],
+                "mocks": [],
+                "customApiFields": "{}",
+                "advancedSettings": {
+                  "disabledSystemHeaders": {}
+                },
+                "mockScript": {},
+                "codeSamples": [],
+                "commonResponseStatus": {},
+                "responseChildren": [],
+                "visibility": "INHERITED",
+                "moduleId": 9049811,
+                "oasExtensions": "",
+                "type": "http",
+                "preProcessors": [],
+                "postProcessors": [],
+                "inheritPostProcessors": {},
+                "inheritPreProcessors": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "socketCollection": [],
+  "docCollection": [],
+  "webSocketCollection": [],
+  "socketIOCollection": [],
+  "mcpClientCollection": [],
+  "responseCollection": [],
+  "schemaCollection": [],
+  "securitySchemeCollection": [],
+  "oasComponentCollection": [],
+  "requestCollection": [
+    {
+      "name": "根目录",
+      "children": [],
+      "items": [
+        {
+          "id": 5879056,
+          "name": "localhost:8080/depts",
+          "method": "post",
+          "path": "http://localhost:8080/depts",
+          "requestBody": {
+            "type": "application/json",
+            "parameters": [],
+            "jsonSchema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "example": "{\r\n    \"name\":\"行政部\"\r\n}",
+            "data": "{\r\n    \"name\":\"行政部\"\r\n}"
+          },
+          "parameters": {},
+          "commonParameters": {
+            "query": [],
+            "body": [],
+            "header": [],
+            "cookie": []
+          },
+          "preProcessors": [],
+          "postProcessors": [],
+          "auth": {},
+          "advancedSettings": {},
+          "folderId": 0,
+          "createdAt": "2026-12-14T10:15:59.000Z",
+          "updatedAt": "2026-12-14T10:15:59.000Z",
+          "projectId": 9146236,
+          "creatorId": 3594362,
+          "editorId": 3594362
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "开发环境",
+      "requestProxyAgentSettings": {},
+      "variables": [
+        {
+          "name": "token",
+          "value": "",
+          "description": "",
+          "initialValue": "",
+          "isSync": true
+        }
+      ],
+      "parameters": {
+        "cookie": [],
+        "query": [],
+        "header": [],
+        "body": []
+      },
+      "type": "normal",
+      "visibility": "protected",
+      "ordering": 0,
+      "tags": [
+        {
+          "name": "",
+          "color": "#9373EE"
+        }
+      ],
+      "advancedSettings": {},
+      "id": "51079905",
+      "baseUrl": "http://dev-cn.your-api-server.com",
+      "baseUrls": {
+        "9049792": "http://dev-cn.your-api-server.com",
+        "9049811": "http://localhost:8080"
+      },
+      "socketioBaseUrls": {},
+      "websocketBaseUrls": {}
+    }
+  ],
+  "commonScripts": [],
+  "globalVariables": [],
+  "commonParameters": null,
+  "customFunctions": [],
+  "projectTestCaseCategories": [
+    {
+      "id": 15212795,
+      "name": "正向",
+      "description": "有效的输入和正确的预期结果,代表典型的用法。"
+    },
+    {
+      "id": 15212796,
+      "name": "负向",
+      "description": "消极的、无效的输入,如缺少字段、错误的类型、不支持的方法等。"
+    },
+    {
+      "id": 15212797,
+      "name": "边界值",
+      "description": "极端或边缘条件,如最大字符串长度、空值、零、null等"
+    },
+    {
+      "id": 15212798,
+      "name": "安全性",
+      "description": "可能暴露API安全性风险的测试用例。"
+    },
+    {
+      "id": 15212799,
+      "name": "其他",
+      "description": "其他未归属的测试用例。"
+    }
+  ],
+  "projectTestCaseTags": [
+    {
+      "id": 77776268,
+      "name": "仅传必要字段",
+      "description": "仅发送具有有效值的必填字段,省略所有可选字段,以测试最小有效请求。"
+    },
+    {
+      "id": 77776269,
+      "name": "语义合法",
+      "description": "使用语法正确且在业务逻辑或域上下文中也有意义的值。"
+    },
+    {
+      "id": 77776270,
+      "name": "覆盖枚举组合",
+      "description": "对所有枚举型参数,应用正交设计系统地构建参数及其枚举值的测试用例组合,专用于测试枚举覆盖率"
+    },
+    {
+      "id": 77776271,
+      "name": "其他正向",
+      "description": "提供符合API规范的真实有效的输入,产生正确和预期的结果。"
+    },
+    {
+      "id": 77776272,
+      "name": "缺失必填字段",
+      "description": "在请求主体或参数中省略一个或多个必需字段。"
+    },
+    {
+      "id": 77776273,
+      "name": "无效值",
+      "description": "提供的值类型和格式正确,但在逻辑上对该字段无效。"
+    },
+    {
+      "id": 77776274,
+      "name": "类型错误",
+      "description": "使用数据类型不正确的值,例如发送字符串而不是整数。"
+    },
+    {
+      "id": 77776275,
+      "name": "格式错误",
+      "description": "以不正确的格式提供值,例如,错误的日期模式,格式错误的电子邮件地址。"
+    },
+    {
+      "id": 77776276,
+      "name": "语义非法",
+      "description": "使用语法正确且格式正确的值,这些值在逻辑上不可能或违反域规则。"
+    },
+    {
+      "id": 77776277,
+      "name": "其他负向",
+      "description": "提供无效或意外的输入,应触发错误处理或拒绝API。"
+    },
+    {
+      "id": 77776278,
+      "name": "Null",
+      "description": "必须是 JSON 字面量 `null`(不是空的,也不是 \"null\")。"
+    },
+    {
+      "id": 77776279,
+      "name": "零值",
+      "description": "必须是数字字面值0。"
+    },
+    {
+      "id": 77776280,
+      "name": "空值",
+      "description": "必须是\"\"。"
+    },
+    {
+      "id": 77776281,
+      "name": "极大值",
+      "description": "Max/min值 - 为数字或日期字段提供精确的最小值和最大值。"
+    },
+    {
+      "id": 77776282,
+      "name": "极小值",
+      "description": "Max/min值 - 为数字或日期字段提供精确的最小值和最大值。"
+    },
+    {
+      "id": 77776283,
+      "name": "超出最大边界值",
+      "description": "过长/过短字符串 - 提供超出允许的最小或最大边界的值。"
+    },
+    {
+      "id": 77776284,
+      "name": "超出最小边界值",
+      "description": "过长/过短字符串 - 提供超出允许的最小或最大边界的值。"
+    },
+    {
+      "id": 77776285,
+      "name": "字符串过长",
+      "description": "超出范围的值 - 提供大于允许的最大长度或小于要求的最小长度的字符串。"
+    },
+    {
+      "id": 77776286,
+      "name": "字符串过短",
+      "description": "超出范围的值 - 提供大于允许的最大长度或小于要求的最小长度的字符串。"
+    },
+    {
+      "id": 77776287,
+      "name": "对象级别授权缺失",
+      "description": "对象级别授权缺失 - 用户在没有适当授权的情况下访问或操作数据对象。"
+    },
+    {
+      "id": 77776288,
+      "name": "访问控制",
+      "description": "基于角色、权限或属性来限制用户能访问哪些资源、能执行哪些操作"
+    },
+    {
+      "id": 77776289,
+      "name": "认证失败",
+      "description": "认证失败 - 认证薄弱、配置错误或被绕过,导致未授权访问。"
+    },
+    {
+      "id": 77776290,
+      "name": "SQL注入",
+      "description": "在输入字段中插入恶意SQL代码,测试是否存在SQL注入漏洞。"
+    },
+    {
+      "id": 77776291,
+      "name": "XSS注入",
+      "description": "注入JavaScript或HTML标签来测试跨站点脚本漏洞。"
+    },
+    {
+      "id": 77776292,
+      "name": "模糊输入",
+      "description": "发送大型或随机生成的有效载荷,以测试输入的有效性和稳定性。"
+    },
+    {
+      "id": 77776293,
+      "name": "命令行注入",
+      "description": "将shell命令插入输入以测试命令执行漏洞。"
+    },
+    {
+      "id": 77776294,
+      "name": "JSON注入",
+      "description": "插入恶意或意外的JSON结构来测试解析和验证。"
+    },
+    {
+      "id": 77776295,
+      "name": "NoSQL注入",
+      "description": "提供NoSQL特定的恶意查询或操作符来测试注入漏洞。"
+    },
+    {
+      "id": 77776296,
+      "name": "其他",
+      "description": "其他未归属的测试用例。"
+    }
+  ],
+  "projectAssociations": [],
+  "moduleSettings": [
+    {
+      "id": "9049811",
+      "name": "MiniShop",
+      "description": "",
+      "moduleVariables": [],
+      "openApiInfo": {}
+    }
+  ]
+}
