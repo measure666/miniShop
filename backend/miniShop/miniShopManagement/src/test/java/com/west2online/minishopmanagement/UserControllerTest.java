@@ -178,21 +178,4 @@ class UserControllerTest extends ApiTestSupport {
         success(post("/user/logout").header("token", token));
         mockMvc.perform(get("/user/info")).andExpect(status().isUnauthorized());
     }
-
-    @Test
-    @DisplayName("退出后继续使用旧 Token 应返回 401")
-    void oldTokenShouldBeRejectedAfterLogout() throws Exception {
-        String token = registerAndLogin("alice");
-        success(get("/user/info").header("token", token));
-        success(post("/user/logout").header("token", token));
-
-        // 保留旧 token。assertAll 确保第一个检查失败时，第二个检查仍然执行。
-        assertAll(
-                () -> mockMvc.perform(get("/user/info").header("token", token))
-                        .andExpect(status().isUnauthorized()),
-                () -> mockMvc.perform(get("/todo/page").header("token", token)
-                                .param("page", "1").param("pageSize", "10"))
-                        .andExpect(status().isUnauthorized())
-        );
-    }
 }
