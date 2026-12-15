@@ -1,0 +1,104 @@
+.date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+.date svg { width: 16px; height: 16px; color: var(--accent); }
+.el-button.add-button { height: 44px; padding: 0 22px; font-size: 15px; }
+.add-button svg { stroke: currentColor; stroke-width: 60px; }
+.todo-panel { overflow: hidden; }
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  --field-height: 41px;
+}
+.search-bar .el-button { padding: 0 22px; }
+.search-bar .is-plain { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+.search-bar .is-plain:hover, .search-bar .is-plain:focus-visible { color: white; background: var(--accent); }
+.search-bar .el-input__wrapper:not(.is-focus) { background-color: #fafafe; }
+.empty {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  padding: 38px 16px 60px;
+  text-align: center;
+}
+.empty h2 { margin-top: 14px; color: var(--ink); }
+.empty img { width: 228px; max-width: 90%; }
+.empty p { margin-top: 9px; }
+.empty .el-button { margin-top: 20px; }
+.todo-list { padding: 0; list-style: none; }
+.todo-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto auto auto;
+  align-items: center;
+  padding: 16px 24px 16px 19px;
+  gap: 0 26px;
+  min-height: 87px;
+  border-bottom: 1px solid var(--border);
+}
+.todo-list li:hover { background: #fbfbff; }
+.toggle { display: grid; place-items: center; height: 42px; width: 42px; margin-right: -16px; }
+.toggle span { display: grid; place-items: center; border: 2px solid #c1c4d7; border-radius: 50%; width: 22px; height: 22px; }
+.toggle:hover span { border-color: var(--accent); }
+.completed .toggle span { color: white; border-color: var(--accent); background: var(--accent); }
+.toggle svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 70px; }
+.summary { text-align: left; min-width: 0; }
+.summary strong, .summary span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.summary strong { font-size: 16px; font-weight: 600; }
+.summary span { color: var(--secondary); margin-top: 4px; }
+.completed strong { text-decoration: line-through; color: var(--muted); }
+.summary:hover strong { color: var(--accent); }
+.status {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 550;
+  width: max-content; background: #fff4dd; color: #965900; border-radius: 30px; padding: 4px 10px;
+}
+.status::before { content: ""; width: 6px; height: 6px; background: #ea9c2c; border-radius: 50%; }
+.status.done { color: #14775b; background: #e6f8f1; }
+.status.done::before { background: #36b18d; }
+.todo-list time { color: var(--secondary); font-variant-numeric: tabular-nums; font-size: 13px; }
+.row-actions { display: flex; gap: 4px; }
+.row-actions button { display: grid; place-items: center; width: 36px; height: 36px; color: var(--secondary); border-radius: 9px; }
+.row-actions svg { width: 18px; height: 18px; }
+.row-actions button:hover { background: var(--accent-soft); color: var(--accent); }
+.row-actions button:last-child:hover { background: #fff2f5; color: #c03250; }
+.paging, .page-stats { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.paging { padding: 20px 26px; justify-content: space-between; color: var(--secondary); font-size: 13px; }
+.paging select { height: 32px; margin-left: 5px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border); background: white; color: inherit; font: inherit; }
+.paging .el-pagination { --el-pagination-border-radius: 8px; }
+@media (max-width: 780px) {
+  .el-button.add-button { padding-inline: 14px; height: 42px; }
+  .search-bar { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 16px; gap: 10px; }
+  .search-bar .el-input__wrapper { padding-inline: 9px; }
+  .search-bar .actions { grid-column: span 2; }
+  .search-bar .el-button { flex: 1; height: 36px; }
+  .todo-list li {
+    grid-template-columns: 32px minmax(0, 1fr) auto auto;
+    grid-template-areas: "check text text controls" ". state created created";
+    gap: 7px 8px;
+    padding: 15px 10px 15px 8px;
+  }
+  .toggle { grid-area: check; width: 32px; margin-right: 0; }
+  .summary { grid-area: text; }
+  .summary strong { font-size: 15px; }
+  .summary span { font-size: 13px; }
+  .row-actions { grid-area: controls; gap: 0; }
+  .todo-list .status { grid-area: state; padding: 2px 8px; }
+  .todo-list time { grid-area: created; font-size: 12px; padding-right: 8px; }
+  .paging { gap: 13px; padding: 16px 6px; flex-direction: column; }
+  .paging .el-pagination { --el-pagination-button-width: 26px; --el-pagination-button-height: 29px; }
+  .paging .el-pagination.is-background :is(button, li) { min-width: 26px; margin-inline: 2px; }
+}
+@media (max-width: 370px) {
+  .search-bar { grid-template-columns: 1fr; }
+  .search-bar .actions { grid-column: auto; }
+}

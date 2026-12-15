@@ -1,5 +1,6 @@
 package com.west2online.minishopmanagement.server.controller;
 
+import com.west2online.minishopmanagement.common.context.BaseContext;
 import com.west2online.minishopmanagement.common.result.Result;
 import com.west2online.minishopmanagement.common.utils.JwtUtil;
 import com.west2online.minishopmanagement.pojo.dto.UserLoginDTO;
@@ -11,12 +12,14 @@ import com.west2online.minishopmanagement.pojo.vo.UserInfoVO;
 import com.west2online.minishopmanagement.pojo.vo.UserLoginVO;
 import com.west2online.minishopmanagement.server.service.UserService;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
 @RequestMapping("/user")
+@Slf4j
 public class UserController {
     @Autowired
     private UserService userService;
@@ -31,6 +34,7 @@ public class UserController {
      */
     @PostMapping("/register")
     public Result register(@Valid @RequestBody UserRegisterDTO userRegisterDTO){
+        log.info("收到用户注册请求");
         userService.register(userRegisterDTO);
         return Result.success();
     }
@@ -41,6 +45,7 @@ public class UserController {
      */
     @PostMapping("/logout")
     public Result<Void> logout() {
+        log.info("用户退出");
         return Result.success();
     }
 
@@ -51,6 +56,7 @@ public class UserController {
      */
     @PostMapping("/login")
     public Result<UserLoginVO> login(@Valid @RequestBody UserLoginDTO userLoginDTO){
+        log.info("收到用户登录请求");
         User user = userService.login(userLoginDTO);
 
         //登录成功后，生成 JWT 令牌
@@ -72,6 +78,7 @@ public class UserController {
      */
     @GetMapping("/info")
     public Result<UserInfoVO> getInfo(){
+        log.info("用户查询信息");
         UserInfoVO userInfoVO = userService.getInfo();
         return Result.success(userInfoVO);
     }
@@ -83,6 +90,7 @@ public class UserController {
      */
     @PutMapping("/info")
     public Result update(@Valid @RequestBody UserUpdateDTO userUpdateDTO){
+        log.info("修改个人信息，用户ID：{}", BaseContext.getCurrentId());
         userService.update(userUpdateDTO);
         return Result.success();
     }
@@ -94,6 +102,7 @@ public class UserController {
      */
     @PutMapping("/password")
     public Result updatePassword(@Valid @RequestBody UserPasswordDTO userPasswordDTO){
+        log.info("修改密码，用户ID：{}", BaseContext.getCurrentId());
         userService.updatePassword(userPasswordDTO);
         return Result.success();
     }
