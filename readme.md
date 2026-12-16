@@ -9,8 +9,12 @@
 - [环境版本](#环境版本)
 - [配置说明](#配置说明)
 - [数据库初始化](#数据库初始化)
+- [启动项目](#启动项目)
 - [接口设计](#接口设计)
 - [Apifox 测试用例](#apifox-测试用例)
+- [自动化测试](#自动化测试)
+- [已知问题](#已知问题)
+- [项目结构](#项目结构)
 
 
 
@@ -158,15 +162,24 @@ npm run dev
 
 ## 接口设计
 
-**快速跳转**
+### 接口速查
 
-- [User](https://github.com/measure666/miniShop#1user)
+| 方法   | 路径                            | 描述             |
+| ------ | ------------------------------- | ---------------- |
+| POST   | `/user/register`                | 用户注册功能     |
+| POST   | `/user/login`                   | 用户登录功能     |
+| POST   | `/user/logout`                  | 用户登出功能     |
+| GET    | `/user/info`                    | 用户查询个人信息 |
+| PUT    | `/user/info`                    | 用户修改个人信息 |
+| PUT    | `/user/password`                | 用户修改个人密码 |
+| POST   | `/todo`                         | 增加待办         |
+| GET    | `/todo/page`                    | 分页查询待办     |
+| GET    | `/todo/{id}`                    | 根据 id 查询待办 |
+| PUT    | `/todo`                         | 修改待办         |
+| PUT    | `/todo/status/{status}?id={id}` | 修改待办状态     |
+| DELETE | `/todo?id={id}`                 | 删除待办         |
 
-- [Todo](https://github.com/measure666/miniShop#2-todo)
 
-  ------
-
-  
 
 ### 1. User
 
