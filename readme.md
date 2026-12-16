@@ -651,3 +651,22 @@ mvn test
 
 ## 项目结构
 
+```
+.
+├─backend/                                  # Spring Boot 后端
+│  └─miniShop/
+│     └─miniShopManagement/                 # 后端 Maven 模块
+│      
+├─front/                                   # Vue 3 + Vite 前端
+│
+├─docs/                                    # 项目文档
+│  ├─数据库/
+│  │  ├─miniShop.sql                        # 建库建表脚本
+│  │  └─数据库设计文档.md						# 数据库设计文档
+│  └─apifox/
+│     └─MiniShop.apifox.json                # Apifox 接口集合
+├─img/                                     # README 配图
+├─.git/
+└─readme.md                                 # 项目说明
+```
+
