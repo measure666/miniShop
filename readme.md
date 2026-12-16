@@ -16,13 +16,18 @@
 
 ## 环境版本
 
-|     组件     |  版本  |
-| :----------: | :----: |
-| Java ( JDK ) |   17   |
-|    Maven     | 3.9.14 |
-|  SpringBoot  | 3.5.16 |
-|   MyBatis    | 3.0.5  |
-|    MySql     |   8    |
+|     组件     |    版本    |
+| :----------: | :--------: |
+|     JDK      |   **17**   |
+|    Maven     |   3.10.1   |
+|  SpringBoot  | **3.5.16** |
+|   MyBatis    |   3.0.5    |
+|    MySql     | **8.0.45** |
+|     JJWT     |   0.13.0   |
+|    Lombok    |  1.18.46   |
+|     Vue      |   3.5.47   |
+|     Vite     |   8.4.3    |
+| Element Plus |   2.14.9   |
 
 
 
@@ -54,6 +59,8 @@ minishop:
 
 ### 在本机 (windows) 导入 [miniShop.sql](./docs/数据库/miniShop.sql) 步骤
 
+按 `Win + R` 打开运行框，输入 `services.msc` 后找到 `MySQL` 进行启动
+
 打开 `MySQL Workbench 8.0 CE` 后
 
 ![1](./img/sql/1.png)
@@ -61,6 +68,93 @@ minishop:
 ![2](./img/sql/2.png)
 
 
+
+[miniShop.sql](./docs/数据库/miniShop.sql)：
+
+```mysql
+create database if not exists minishop;
+use minishop;
+
+drop table if exists `user`;
+create table `user` (
+    `id` bigint not null auto_increment comment '主键',
+    `name` varchar(32) not null comment '姓名',
+    `username` varchar(32) not null comment '用户名',
+    `password` varchar(64) not null comment '密码',
+    `phone` varchar(11) NOT NULL COMMENT '手机号',
+    `sex` varchar(2)  NOT NULL COMMENT '性别',
+    `create_time` datetime not null comment '创建时间',
+    `update_time` datetime not null comment '更新时间',
+    primary key (`id`),
+    unique key `idx_username` (`username`)
+) engine=InnoDB default charset=utf8mb4 collate=utf8mb4_bin comment='用户表';
+
+drop table if exists `todo`;
+create table `todo` (
+    `id` bigint not null auto_increment comment '主键',
+    `user_id` bigint not null comment '用户ID',
+    `title` varchar(64) not null comment '标题',
+    `content` text comment '内容',
+    `status` int not null default 0 comment '0：未完成，1：已完成',
+    `create_time` datetime not null comment '创建时间',
+    `update_time` datetime not null comment '更新时间',
+    primary key (`id`)
+) engine=InnoDB default charset=utf8mb4 collate=utf8mb4_bin comment='待办事项表';
+```
+
+
+
+## 启动项目
+
+### 1. windows
+
+#### 1.1 克隆项目
+
+```bash
+git clone https://github.com/measure666/miniShop.git
+```
+
+#### 1.2 启动后端
+
+打开第一个终端
+
+```bash
+cd MiniShop/backend/miniShop/miniShopManagement
+mvn spring-boot:run
+```
+
+出现以下内容即启动成功
+
+![1](./img/window-start/1.png)
+
+#### 1.3 启动前端
+
+打开第二个终端
+
+```bash
+cd MiniShop/front
+npm ci # 安装依赖文件 仅首次即可
+npm run dev
+```
+
+出现以下内容即启动成功
+
+![1](./img/window-start/2.png)
+
+#### 1.4 访问网页
+
+在浏览器搜索 http://localhost:5173/ 
+即可访问网页进行登录和注册
+![1](./img/app/1.png)
+
+![1](./img/app/2.png)
+
+#### 1.5 停止项目
+
+分别在两个终端按 `Ctrl+C` 即可分别停止前后端
+打开任务资源管理器，找到 `mysqld.exe` 右键后点击结束任务即可
+
+### 2. docker
 
 ## 接口设计
 
@@ -74,7 +168,7 @@ minishop:
 
   
 
-### 1.User
+### 1. User
 
 #### 1.1 用户注册功能
 
@@ -387,7 +481,7 @@ minishop:
 
 - **功能描述：** 用户进行修改待办状态（完成或未完成）
 
-- **请求路径：** `PUT` /todo/status/{status}  `status 只能为 0 或 1`
+- **请求路径：** `PUT` /todo/status/{status}?id={id}  `status 只能为 0 或 1`
 
 - **请求参数：**
 
@@ -499,7 +593,7 @@ minishop:
 
 将 [MiniShop.apifox.json](./docs/apifox/MiniShop.apifox.json) 导入 apifox 即可查看
 
-### 详细步骤
+### 导入详细步骤
 
 ![1](./img/apifox/1.png)
 
@@ -513,4 +607,34 @@ minishop:
 
 ![6](./img/apifox/6.png)
 
-按以上步骤后即可看到测试用例，包含 `/user` 和 `/todo` 的接口功能测试用例
+按以上步骤后即可看到测试用例，包含 `/user` 和 `/todo` 的12接口和52个已保存测试用例
+
+
+
+## 自动化测试
+
+[测试配置](./backend/miniShop/miniShopManagement/src/test/resources/application-test.yml) 使用 H2 内存数据库和 MySQL 兼容模式，测试数据与本地 MySQL 分开
+
+在仓库根目录打开终端运行以下命令
+
+```bash
+cd MiniShop/backend/miniShop/miniShopManagement
+mvn test
+```
+
+|                测试类                |                           覆盖范围                           | 通过数 |
+| :----------------------------------: | :----------------------------------------------------------: | :----: |
+| `MiniShopManagementApplicationTests` |          应用启动、BCrypt 密码校验、JWT 签名和过期           |   3    |
+|         `UserControllerTest`         | 注册登录、资料修改、密码修改、数据库唯一键冲突、令牌过期、退出后不带令牌访问 |   13   |
+|         `TodoControllerTest`         | 增删改查、状态切换、分页筛选、非法参数、目标不存在、跨用户操作 |   8    |
+
+
+
+## 已知问题
+
+- **退出与改密：** 当前退出接口返回成功，仅通过前端清除当前标签页中的令牌。修改密码后前端也会要求重新登录。服务端尚未主动撤销已签发的 JWT，其他地方保存的旧令牌在过期前仍可能有效。现有退出测试只验证移除令牌后的访问。后期学习 Redis 组件将继续完善这个问题
+
+
+
+## 项目结构
+
